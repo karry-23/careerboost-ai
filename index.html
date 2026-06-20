@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CareerBoost AI – Resume & Cover Letter Tools</title>
+<meta name="description" content="ATS resume checker, bullet enhancer and cover letter generator. Free, no API key needed."/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{font-family:'Inter',sans-serif;box-sizing:border-box}
+body{background:#f8fafc;color:#1e293b;margin:0}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:#f1f5f9}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
+.glass{background:#ffffff;border:1px solid #e2e8f0}
+.glow{box-shadow:0 1px 3px rgba(15,23,42,0.06),0 8px 24px rgba(15,23,42,0.04)}
+.gt{color:#1e293b}
+.bp{background:#4f46e5;border:none;cursor:pointer;transition:background-color .15s,box-shadow .15s;color:#fff;font-weight:600;font-family:'Inter',sans-serif}
+.bp:hover:not(:disabled){background:#4338ca;box-shadow:0 4px 12px rgba(79,70,229,0.25)}
+.bp:disabled{opacity:.4;cursor:not-allowed}
+.field{background:#fff;border:1px solid #cbd5e1;color:#1e293b;border-radius:10px;width:100%;padding:12px 14px;font-size:.875rem;outline:none;transition:border-color .15s,box-shadow .15s;resize:none;font-family:'Inter',sans-serif}
+.field:focus{border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,0.12)}
+.field::placeholder{color:#94a3b8}
+.fade-in{animation:fadeIn .4s ease}
+.slide-up{animation:slideUp .4s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+label{display:block;font-size:.875rem;font-weight:600;color:#334155;margin-bottom:6px}
+.tag{display:inline-block;padding:2px 10px;border-radius:9999px;font-size:.75rem}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="glass sticky top-0 z-50" style="border-bottom:1px solid #e2e8f0">
+  <div style="max-width:1024px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="bp" style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem">🚀</div>
+      <span class="gt" style="font-size:1.2rem;font-weight:900">CareerBoost AI</span>
+    </div>
+    <a id="digital-heroes-btn" href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer"
+      class="bp" style="padding:8px 16px;border-radius:12px;font-size:.75rem;text-decoration:none;display:inline-block">
+      Built for Digital Heroes
+    </a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section style="max-width:1024px;margin:0 auto;padding:60px 16px 40px;text-align:center">
+  <div class="glass" style="display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:9999px;font-size:.75rem;color:#4f46e5;margin-bottom:20px">
+    <span style="width:8px;height:8px;border-radius:50%;background:#16a34a;display:inline-block;animation:pulse 2s infinite"></span>
+    AI-Powered · No API Key Required · Free Forever
+  </div>
+  <h1 style="font-size:clamp(2rem,5vw,3.2rem);font-weight:900;line-height:1.15;margin:0 0 16px">
+    <span style="color:#0f172a">Land Your Dream Job with</span><br/>
+    <span class="gt" style="color:#4f46e5">CareerBoost AI</span>
+  </h1>
+  <p style="color:#64748b;font-size:1.1rem;max-width:520px;margin:0 auto">Enhance resume bullets, check ATS score, and generate cover letters — instantly.</p>
+</section>
+
+<!-- Tabs -->
+<div style="max-width:1024px;margin:0 auto;padding:0 16px 24px">
+  <div class="glass" style="border-radius:18px;padding:6px;display:flex;gap:4px">
+    <button id="tab-bullet" onclick="showTab('bullet')" class="bp" style="flex:1;padding:10px;border-radius:12px;font-size:.875rem">⚡ Bullet Enhancer</button>
+    <button id="tab-ats" onclick="showTab('ats')" style="flex:1;padding:10px;border-radius:12px;font-size:.875rem;background:transparent;border:none;color:#64748b;cursor:pointer;font-weight:600;font-family:'Inter',sans-serif;transition:color .2s">🔍 ATS Checker</button>
+    <button id="tab-cover" onclick="showTab('cover')" style="flex:1;padding:10px;border-radius:12px;font-size:.875rem;background:transparent;border:none;color:#64748b;cursor:pointer;font-weight:600;font-family:'Inter',sans-serif;transition:color .2s">✍️ Cover Letter</button>
+  </div>
+</div>
+
+<!-- Tool Panels -->
+<main style="max-width:1024px;margin:0 auto;padding:0 16px 80px">
+  <div class="glass glow" style="border-radius:20px;padding:clamp(24px,4vw,40px)">
+
+    <!-- BULLET ENHANCER -->
+    <div id="panel-bullet" class="slide-up">
+      <h2 style="font-size:1.5rem;font-weight:800;color:#0f172a;margin:0 0 6px">Resume Bullet Enhancer</h2>
+      <p style="color:#64748b;font-size:.875rem;margin:0 0 20px">Paste a weak bullet — get 3 ATS-optimized, achievement-focused versions.</p>
+      <label for="bullet-input">Your bullet point</label>
+      <textarea id="bullet-input" class="field" rows="4" placeholder="e.g. Helped with marketing campaigns and increased sales by 20%"></textarea>
+      <button id="enhance-btn" class="bp" onclick="enhanceBullet()" style="width:100%;padding:12px;border-radius:12px;font-size:.875rem;margin-top:12px">⚡ Enhance My Bullet</button>
+      <div id="bullet-results" style="margin-top:20px;display:none"></div>
+    </div>
+
+    <!-- ATS CHECKER -->
+    <div id="panel-ats" style="display:none" class="slide-up">
+      <h2 style="font-size:1.5rem;font-weight:800;color:#0f172a;margin:0 0 6px">ATS Resume Checker</h2>
+      <p style="color:#64748b;font-size:.875rem;margin:0 0 20px">Paste your resume text for an ATS score, keyword analysis & tips.</p>
+      <label for="resume-input">Paste your resume</label>
+      <textarea id="resume-input" class="field" rows="10" placeholder="Paste your full resume text here…"></textarea>
+      <button id="analyze-btn" class="bp" onclick="analyzeATS()" style="width:100%;padding:12px;border-radius:12px;font-size:.875rem;margin-top:12px">🔍 Analyze Resume</button>
+      <div id="ats-results" style="margin-top:20px;display:none"></div>
+    </div>
+
+    <!-- COVER LETTER -->
+    <div id="panel-cover" style="display:none" class="slide-up">
+      <h2 style="font-size:1.5rem;font-weight:800;color:#0f172a;margin:0 0 6px">Cover Letter Generator</h2>
+      <p style="color:#64748b;font-size:.875rem;margin:0 0 20px">Fill in your details to generate a professional, tailored cover letter.</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:16px">
+        <div><label for="cl-name">Full Name</label><input id="cl-name" class="field" type="text" placeholder="Jane Doe"/></div>
+        <div><label for="cl-company">Company</label><input id="cl-company" class="field" type="text" placeholder="Google"/></div>
+        <div><label for="cl-role">Job Role</label><input id="cl-role" class="field" type="text" placeholder="Senior Product Manager"/></div>
+        <div><label for="cl-skills">Skills <span style="color:#94a3b8;font-weight:400">(comma-separated)</span></label><input id="cl-skills" class="field" type="text" placeholder="Python, Leadership, Agile"/></div>
+      </div>
+      <button id="generate-letter-btn" class="bp" onclick="generateLetter()" style="width:100%;padding:12px;border-radius:12px;font-size:.875rem">✍️ Generate Cover Letter</button>
+      <div id="cover-results" style="margin-top:20px;display:none"></div>
+    </div>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer style="border-top:1px solid #e2e8f0;padding:32px 16px">
+  <div style="max-width:1024px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;font-size:.875rem;color:#64748b">
+    <span class="gt" style="font-weight:800;font-size:1rem">CareerBoost AI</span>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+      <span>Made by <span style="color:#334155;font-weight:600">Kartika Tiwari</span></span>
+      <span>·</span>
+      <a href="mailto:ktt0572@gmail.com" style="color:#4f46e5;text-decoration:none">ktt0572@gmail.com</a>
+      <span>·</span>
+      <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer" style="color:#4f46e5;text-decoration:none">digitalheroesco.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Data ─────────────────────────────────────────────────────────────────────
+const VERBS=['Accelerated','Achieved','Automated','Boosted','Built','Championed',
+'Consolidated','Created','Delivered','Deployed','Designed','Developed','Drove',
+'Engineered','Enhanced','Established','Executed','Expanded','Generated','Implemented',
+'Improved','Increased','Launched','Led','Leveraged','Managed','Maximized','Mentored',
+'Optimized','Orchestrated','Pioneered','Produced','Reduced','Refactored','Scaled',
+'Spearheaded','Streamlined','Transformed','Unified','Analyzed','Coordinated'];
+
+const KWS=['managed','led','developed','implemented','designed','optimized','analyzed',
+'increased','reduced','improved','delivered','created','built','automated','collaborated',
+'coordinated','executed','established','launched','scaled','revenue','growth','efficiency',
+'performance','strategy','leadership','cross-functional','stakeholder','agile',
+'data-driven','roi','kpi','metrics','results','impact'];
+
+// ── Tab Switcher ──────────────────────────────────────────────────────────────
+function showTab(name){
+  ['bullet','ats','cover'].forEach(t=>{
+    const panel=document.getElementById('panel-'+t);
+    const btn=document.getElementById('tab-'+t);
+    if(t===name){
+      panel.style.display='block';
+      btn.style.background='#4f46e5';
+      btn.style.color='#fff';
+      btn.className='bp';
+    } else {
+      panel.style.display='none';
+      btn.style.background='transparent';
+      btn.style.color='#64748b';
+      btn.className='';
+      btn.style.border='none';
+      btn.style.cursor='pointer';
+      btn.style.fontWeight='600';
+      btn.style.fontFamily="'Inter',sans-serif";
+      btn.style.borderRadius='12px';
+      btn.style.padding='10px';
+      btn.style.fontSize='.875rem';
+    }
+  });
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function pickVerb(ex){return VERBS.filter(v=>!ex.includes(v))[Math.floor(Math.random()*VERBS.length)]||VERBS[0];}
+function getMets(t){return(t.match(/\d+[\d,%.xX]*/g)||[]).slice(0,2);}
+function stripV(t){return t.replace(/^\s*[A-Z][a-z]+(ed|ing)\s+/,'').trim();}
+
+function copyToClip(text,btn){
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✓ Copied';btn.style.color='#16a34a';
+    setTimeout(()=>{btn.textContent='Copy';btn.style.color='';},2000);
+  });
+}
+
+function makeCard(label,text){
+  return `<div class="glass" style="border-radius:14px;padding:16px;margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <span style="font-size:.75rem;font-weight:700;padding:2px 10px;border-radius:9999px;background:rgba(79,70,229,0.1);color:#4f46e5">${label}</span>
+      <button onclick="copyToClip(this.dataset.txt,this)" data-txt="${text.replace(/"/g,'&quot;')}"
+        style="font-size:.75rem;padding:4px 12px;border-radius:9999px;border:1px solid #e2e8f0;background:transparent;color:#64748b;cursor:pointer;font-family:'Inter',sans-serif">Copy</button>
+    </div>
+    <p style="color:#1e293b;font-size:.875rem;line-height:1.7;margin:0">• ${text}</p>
+  </div>`;
+}
+
+// ── Bullet Enhancer ───────────────────────────────────────────────────────────
+function enhanceBullet(){
+  const raw=document.getElementById('bullet-input').value.trim();
+  if(!raw)return;
+  const btn=document.getElementById('enhance-btn');
+  btn.textContent='⚡ Enhancing…';btn.disabled=true;
+  setTimeout(()=>{
+    const core=stripV(raw),mets=getMets(raw),hasPct=raw.includes('%');
+    const v1=pickVerb([]),v2=pickVerb([v1]),v3=pickVerb([v1,v2]);
+    const mp=mets.length?`, resulting in ${mets[0]}${hasPct?'':'% improvement'}`:', driving measurable business impact';
+    const results=[
+      `${v1} ${core}${mp}, improving team efficiency by streamlining workflows across cross-functional teams.`,
+      `${v2} ${core} by implementing data-driven strategies${mets[1]?' achieving '+mets[1]+' gain':''}—delivering scalable solutions aligned with organizational KPIs.`,
+      `${v3} ${core}, collaborating with stakeholders to optimize processes${mp.replace('resulting in','achieving')} and elevating product quality in an Agile environment.`
+    ];
+    const box=document.getElementById('bullet-results');
+    box.style.display='block';
+    box.innerHTML='<p style="font-size:.75rem;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px">3 Enhanced Versions</p>'+results.map((r,i)=>makeCard('Version '+(i+1),r)).join('');
+    btn.textContent='⚡ Enhance My Bullet';btn.disabled=false;
+  },900);
+}
+
+// ── ATS Checker ───────────────────────────────────────────────────────────────
+function analyzeATS(){
+  const txt=document.getElementById('resume-input').value.trim();
+  if(!txt)return;
+  const btn=document.getElementById('analyze-btn');
+  btn.textContent='🔍 Analyzing…';btn.disabled=true;
+  setTimeout(()=>{
+    const low=txt.toLowerCase(),words=low.split(/\s+/);
+    let score=0;const found=[],missing=[];
+    let kh=0;KWS.forEach(k=>{if(low.includes(k)){kh++;found.push(k);}else missing.push(k);});
+    score+=Math.min(40,Math.round(kh/KWS.length*40));
+    let vh=0;VERBS.forEach(v=>{if(low.includes(v.toLowerCase()))vh++;});
+    score+=Math.min(20,Math.round(vh/10*20));
+    const nums=(txt.match(/\d+[\d,%.x]*/g)||[]).length;
+    score+=Math.min(20,nums*4);
+    score+=(words.length>150?10:words.length>80?6:2);
+    const secs=['experience','education','skills','summary','projects','certifications'];
+    let sh=0;secs.forEach(s=>{if(low.includes(s))sh++;});
+    score+=Math.min(10,sh*2);
+    score=Math.min(100,score);
+    const col=score>=75?'#22c55e':score>=50?'#eab308':'#ef4444';
+    const msg=score>=75?'🎉 Great! Your resume is ATS-friendly.':score>=50?'⚠️ Decent — a few tweaks will help a lot.':'❌ Needs work — see the suggestions below.';
+    const sugg=[];
+    if(vh<5)sugg.push('Add strong action verbs like Spearheaded, Optimized, Engineered.');
+    if(nums<3)sugg.push('Quantify achievements — use numbers, percentages, or $ values.');
+    if(kh<8)sugg.push('Add missing keywords: '+missing.slice(0,5).join(', ')+'.');
+    if(words.length<150)sugg.push('Expand your resume — aim for 300+ words for better ATS coverage.');
+    if(sh<3)sugg.push('Add sections: '+secs.filter(s=>!low.includes(s)).slice(0,3).join(', ')+'.');
+    if(!low.includes('linkedin'))sugg.push('Include your LinkedIn profile URL.');
+    if(!low.includes('@'))sugg.push('Make sure your email address is present.');
+    const circ=score*2.638;
+    const box=document.getElementById('ats-results');
+    box.style.display='block';
+    box.innerHTML=`
+      <div class="glass fade-in" style="border-radius:18px;padding:24px;display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-bottom:16px">
+        <div style="text-align:center">
+          <svg width="110" height="110" viewBox="0 0 100 100" style="transform:rotate(-90deg)">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+            <circle cx="50" cy="50" r="42" fill="none" stroke="${col}" stroke-width="10" stroke-linecap="round"
+              stroke-dasharray="${circ} 263.8" style="transition:stroke-dasharray 1s ease"/>
+          </svg>
+          <div style="margin-top:-76px;text-align:center;position:relative">
+            <span style="font-size:1.8rem;font-weight:900;color:${col}">${score}</span>
+            <span style="font-size:.75rem;color:#64748b;display:block">/ 100</span>
+          </div>
+          <p style="color:#64748b;font-size:.75rem;margin-top:30px">ATS Score</p>
+        </div>
+        <div style="flex:1;min-width:200px"><p style="color:#0f172a;font-weight:700;margin:0 0 8px">${msg}</p><p style="color:#64748b;font-size:.875rem;margin:0">Scored on keywords, action verbs, quantified achievements & structure.</p></div>
+      </div>
+      <div class="glass fade-in" style="border-radius:14px;padding:16px;margin-bottom:12px">
+        <h4 style="color:#22c55e;font-size:.875rem;font-weight:700;margin:0 0 10px">✅ Keywords Found (${found.slice(0,10).length})</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${found.slice(0,10).map(k=>`<span class="tag" style="background:rgba(34,197,94,0.12);color:#15803d;border:1px solid rgba(34,197,94,0.25)">${k}</span>`).join('')}</div>
+      </div>
+      <div class="glass fade-in" style="border-radius:14px;padding:16px;margin-bottom:12px">
+        <h4 style="color:#eab308;font-size:.875rem;font-weight:700;margin:0 0 10px">⚠️ Keywords to Add (${missing.slice(0,8).length})</h4>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">${missing.slice(0,8).map(k=>`<span class="tag" style="background:rgba(234,179,8,0.1);color:#a16207;border:1px solid rgba(234,179,8,0.3)">${k}</span>`).join('')}</div>
+      </div>
+      <div class="glass fade-in" style="border-radius:14px;padding:16px">
+        <h4 style="color:#4f46e5;font-size:.875rem;font-weight:700;margin:0 0 10px">💡 Improvement Suggestions</h4>
+        ${sugg.length?sugg.map(s=>`<p style="color:#334155;font-size:.875rem;margin:0 0 8px;display:flex;gap:8px"><span style="color:#4f46e5">→</span>${s}</p>`).join(''):'<p style="color:#15803d;font-size:.875rem;margin:0">Resume looks strong! Tailor keywords to each job description for best results.</p>'}
+      </div>`;
+    btn.textContent='🔍 Analyze Resume';btn.disabled=false;
+  },1100);
+}
+
+// ── Cover Letter Generator ────────────────────────────────────────────────────
+function generateLetter(){
+  const name=document.getElementById('cl-name').value.trim();
+  const company=document.getElementById('cl-company').value.trim();
+  const role=document.getElementById('cl-role').value.trim();
+  const skills=document.getElementById('cl-skills').value.trim();
+  if(!name||!company||!role||!skills)return;
+  const btn=document.getElementById('generate-letter-btn');
+  btn.textContent='✍️ Generating…';btn.disabled=true;
+  setTimeout(()=>{
+    const sl=skills.split(',').map(s=>s.trim()).filter(Boolean);
+    const d=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+    const letter=`${d}\n\nHiring Manager\n${company}\n\nDear Hiring Manager,\n\nI am writing to express my strong interest in the ${role} position at ${company}. With a proven track record of delivering results and a passion for innovation, I am confident my background aligns with your team's goals and values.\n\nThroughout my career I have developed expertise in ${sl.slice(0,3).join(', ')}${sl.length>3?', and '+sl.slice(3).join(', '):''}. I thrive in fast-paced, collaborative environments and bring a data-driven approach to solving complex challenges—qualities I understand are highly valued at ${company}.\n\nIn my previous roles I have:\n• Leveraged ${sl[0]||'core skills'} to deliver impactful, scalable solutions that drove measurable outcomes.\n• Collaborated cross-functionally to align technical execution with strategic priorities.\n• Consistently exceeded KPIs by optimizing processes and introducing automation.\n\nWhat excites me most about ${company} is your commitment to excellence and innovation. I am eager to bring my skills in ${sl.slice(0,2).join(' and ')} to contribute meaningfully to your mission.\n\nThank you for your time and consideration—I look forward to discussing this opportunity.\n\nWarm regards,\n${name}`;
+    const box=document.getElementById('cover-results');
+    box.style.display='block';
+    box.innerHTML=`<div class="glass fade-in" style="border-radius:14px;padding:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h3 style="font-size:.875rem;font-weight:700;color:#334155;margin:0">Your Cover Letter</h3>
+        <button onclick="copyToClip(this.dataset.txt,this)" data-txt="${letter.replace(/"/g,'&quot;').replace(/\n/g,'&#10;')}"
+          style="font-size:.75rem;padding:4px 12px;border-radius:9999px;border:1px solid #e2e8f0;background:transparent;color:#64748b;cursor:pointer;font-family:'Inter',sans-serif">Copy</button>
+      </div>
+      <pre style="color:#1e293b;font-size:.875rem;white-space:pre-wrap;line-height:1.75;margin:0;font-family:'Inter',sans-serif">${letter}</pre>
+    </div>`;
+    btn.textContent='✍️ Generate Cover Letter';btn.disabled=false;
+  },900);
+}
+</script>
+</body>
+</html>
